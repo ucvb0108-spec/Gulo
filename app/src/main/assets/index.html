@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11111b">
+    <title data-i18n="document_title">Gulo — your voice assistant</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Gulo home" data-i18n-aria="brand_home">
+          <span class="brand-mark" aria-hidden="true">g</span>
+          <span>gulo<span class="brand-period">.</span></span>
+        </a>
+        <label class="language-control">
+          <span class="sr-only" data-i18n="language_label">Choose language</span>
+          <select id="language-select" aria-label="Choose language" data-i18n-aria="language_label">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="hinglish">Hinglish</option>
+          </select>
+        </label>
+        <button class="settings-button" id="settings-open" type="button" aria-haspopup="dialog" aria-label="Assistant settings" data-i18n-aria="settings_button">
+          <span class="settings-icon" aria-hidden="true">⚙</span>
+          <span data-i18n="settings_button">Assistant settings</span>
+        </button>
+      </header>
+
+      <section class="assistant-layout" aria-label="Gulo voice assistant" data-i18n-aria="assistant_region">
+        <div class="avatar-column">
+          <div class="avatar-stage" id="avatar-stage" aria-label="Animated assistant avatar">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="avatar-glow"></div>
+            <canvas class="avatar-canvas" id="avatar-canvas" aria-label="Animated 3D girl avatar"></canvas>
+            <span class="avatar-fallback" data-i18n="webgl_fallback">A browser with WebGL is needed to show the 3D avatar.</span>
+            <span class="avatar-spark spark-one" aria-hidden="true">✦</span>
+            <span class="avatar-spark spark-two" aria-hidden="true">✧</span>
+          </div>
+          <p class="eyebrow" data-i18n="assistant_eyebrow">YOUR PERSONAL ASSISTANT</p>
+          <h1><span data-i18n="greeting_prefix">Hi, I’m</span> <span>Gulo</span><span data-i18n="greeting_suffix">.</span></h1>
+          <p class="intro" data-i18n="intro">Ask me anything. I’m here to help, listen, and make things a little easier.</p>
+          <div class="mode-pill" id="mode-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="mode-label">Offline mode</span>
+            <button type="button" id="mode-change" aria-label="Change assistant mode" data-i18n="change" data-i18n-aria="change_mode">Change</button>
+          </div>
+        </div>
+
+        <section class="chat-panel" aria-label="Conversation" data-i18n-aria="conversation_region">
+          <div class="chat-heading">
+            <div>
+              <p class="eyebrow" data-i18n="conversation_eyebrow">YOUR CONVERSATION</p>
+              <h2 data-i18n="conversation_title">What’s on your mind?</h2>
+            </div>
+            <button class="clear-button" id="clear-chat" type="button" data-i18n="clear_chat">Clear chat</button>
+          </div>
+          <div class="messages" id="messages" aria-live="polite" aria-relevant="additions text">
+            <article class="message assistant-message">
+              <span class="message-avatar" aria-hidden="true">g</span>
+              <div class="message-content">
+                <span class="message-author">Gulo</span>
+                <p data-i18n="welcome">Hello! I’m ready when you are. Try asking for the time, or open settings to connect an online AI.</p>
+              </div>
+            </article>
+          </div>
+          <div class="suggestions" aria-label="Try asking" data-i18n-aria="suggestions">
+            <button type="button" class="suggestion" data-i18n="suggestion_help">What can you do?</button>
+            <button type="button" class="suggestion" data-i18n="suggestion_uplifting">Tell me something uplifting</button>
+          </div>
+          <form class="composer" id="chat-form">
+            <label class="sr-only" for="chat-input" data-i18n="message_label">Message Gulo</label>
+            <input id="chat-input" name="message" autocomplete="off" placeholder="Message Gulo…" data-i18n-placeholder="message_placeholder" required>
+            <button class="mic-button" id="mic-button" type="button" aria-label="Start voice input" title="Start voice input" data-i18n-aria="start_voice" data-i18n-title="start_voice">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"></path></svg>
+            </button>
+            <button class="send-button" type="submit" aria-label="Send message" title="Send message" data-i18n-aria="send_message" data-i18n-title="send_message">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4.5 14-3-5-6.5-2Z"></path><path d="m11.5 14 4-4"></path></svg>
+            </button>
+          </form>
+          <p class="privacy-note" data-i18n="privacy_note">Voice input depends on your browser and may use its speech service. Online AI requests go to your configured provider; on-device AI availability varies by browser.</p>
+        </section>
+      </section>
+      <footer data-i18n="footer">Gulo is a companion prototype. Check important information with trusted sources.</footer>
+    </main>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="dialog-title">
+      <form method="dialog" class="dialog-close-form">
+        <button class="close-button" aria-label="Close settings" data-i18n-aria="close_settings">×</button>
+      </form>
+      <p class="eyebrow" data-i18n="settings_eyebrow">MAKE IT YOURS</p>
+      <h2 id="dialog-title" data-i18n="settings_title">Assistant settings</h2>
+      <p class="dialog-intro" data-i18n="settings_intro">Choose how Gulo responds. Your API key stays in this browser session and is cleared when you close the tab.</p>
+      <fieldset class="mode-options">
+        <legend data-i18n="mode_legend">Assistant mode</legend>
+        <label class="mode-option">
+          <input type="radio" name="assistant-mode" value="offline">
+          <span><strong data-i18n="offline_title">Offline</strong><small data-i18n="offline_description">Uses browser on-device AI when available; the first use may need a model download.</small></span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="assistant-mode" value="online">
+          <span><strong data-i18n="online_title">Online AI</strong><small data-i18n="online_description">Connect an OpenAI-compatible chat-completions endpoint.</small></span>
+        </label>
+      </fieldset>
+      <div class="provider-fields" id="provider-fields">
+        <label for="endpoint-input" data-i18n="endpoint_label">API endpoint</label>
+        <input id="endpoint-input" type="url" placeholder="https://your-provider.example/v1/chat/completions">
+        <label for="model-input" data-i18n="model_label">Model name</label>
+        <input id="model-input" type="text" placeholder="Your model name" data-i18n-placeholder="model_placeholder" autocomplete="off">
+        <label for="key-input"><span data-i18n="api_key_label">API key</span> <span data-i18n="optional"> (optional if your endpoint needs no key)</span></label>
+        <input id="key-input" type="password" placeholder="Only stored for this tab session" data-i18n-placeholder="key_placeholder" autocomplete="new-password">
+        <p class="field-note" data-i18n="endpoint_note">Only use an endpoint you trust. Browser providers may block requests unless they allow cross-origin access.</p>
+      </div>
+      <p class="settings-error" id="settings-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="secondary-button" id="cancel-settings" type="button" data-i18n="cancel">Cancel</button>
+        <button class="primary-button" id="save-settings" type="button" data-i18n="save_settings">Save settings</button>
+      </div>
+    </dialog>
+    <script src="avatar3d.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
